@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  position: relative;
+}
+
+:root {
+  --primary-pink: #FF6B9D;
+  --secondary-pink: #FFC1E3;
+  --light-pink: #FFE5F1;
+  --dark-pink: #C06C84;
+  --purple: #6C5B7B;
+  --white: #FFFFFF;
+  --shadow: rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,339 @@
+.journey-page {
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #FFF5F7 0%, #FFE5EC 50%, #FFC1D9 100%);
+  padding: 60px 20px 100px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.journey-header {
+  text-align: center;
+  margin-bottom: 80px;
+  position: relative;
+  z-index: 10;
+}
+
+.journey-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.5rem;
+  color: #FF6B9D;
+  margin-bottom: 15px;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.journey-subtitle {
+  font-size: 1.3rem;
+  color: #C06C84;
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* Road Container */
+.road-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  min-height: 2000px;
+  padding: 0 20px;
+}
+
+/* SVG Road Path */
+.road-path,
+.road-dashes {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.road-path {
+  filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.3));
+}
+
+/* Journey Timeline */
+.journey-timeline {
+  position: relative;
+  z-index: 2;
+  padding: 20px 0;
+}
+
+/* Timeline Items */
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 180px;
+  min-height: 200px;
+}
+
+.timeline-item.left {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding-left: 0;
+}
+
+.timeline-item.right {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  padding-right: 0;
+}
+
+/* Road Marker (The dot on the path) */
+.road-marker {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.marker-dot {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 5px solid;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.marker-emoji {
+  font-size: 2.5rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Connector Line from marker to card */
+.connector-line {
+  width: 150px;
+  height: 3px;
+  background: linear-gradient(to right, rgba(255, 107, 157, 0.5), rgba(255, 107, 157, 0));
+  position: relative;
+  transform-origin: left center;
+}
+
+.timeline-item.left .connector-line {
+  margin-right: 30px;
+  background: linear-gradient(to right, rgba(255, 107, 157, 0), rgba(255, 107, 157, 0.5));
+  transform-origin: right center;
+}
+
+.timeline-item.right .connector-line {
+  margin-left: 30px;
+}
+
+/* Card Wrapper */
+.card-wrapper {
+  flex: 0 0 auto;
+  width: 350px;
+}
+
+.timeline-item.left .card-wrapper {
+  margin-right: auto;
+  padding-right: 60px;
+}
+
+.timeline-item.right .card-wrapper {
+  margin-left: auto;
+  padding-left: 60px;
+}
+
+/* Journey End Marker */
+.journey-end {
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+}
+
+.end-marker {
+  background: linear-gradient(135deg, #FF6B9D 0%, #C06C84 100%);
+  color: white;
+  padding: 30px 50px;
+  border-radius: 50px;
+  display: inline-block;
+  box-shadow: 0 15px 40px rgba(255, 107, 157, 0.4);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.end-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: 'Pacifico', cursive;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.end-emoji {
+  font-size: 2rem;
+  display: block;
+}
+
+/* Floating Hearts Decoration */
+.hearts-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-heart {
+  position: absolute;
+  opacity: 0.3;
+  filter: blur(1px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .journey-title {
+    font-size: 3rem;
+  }
+
+  .card-wrapper {
+    width: 300px;
+  }
+
+  .connector-line {
+    width: 100px;
+  }
+
+  .timeline-item.left .card-wrapper {
+    padding-right: 40px;
+  }
+
+  .timeline-item.right .card-wrapper {
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .journey-page {
+    padding: 40px 15px 80px;
+  }
+
+  .journey-title {
+    font-size: 2.5rem;
+  }
+
+  .journey-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .journey-header {
+    margin-bottom: 60px;
+  }
+
+  /* Stack all items to the right on mobile for cleaner look */
+  .timeline-item,
+  .timeline-item.left,
+  .timeline-item.right {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 140px;
+    padding: 0 !important;
+  }
+
+  .card-wrapper {
+    width: 100%;
+    max-width: 350px;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .road-marker {
+    position: relative;
+    left: 0;
+    transform: none;
+    margin-bottom: 30px;
+  }
+
+  .connector-line {
+    display: none;
+  }
+
+  .marker-dot {
+    width: 70px;
+    height: 70px;
+  }
+
+  .marker-emoji {
+    font-size: 2rem;
+  }
+
+  .road-path,
+  .road-dashes {
+    display: none;
+  }
+
+  .end-marker {
+    padding: 25px 40px;
+  }
+
+  .end-text {
+    font-size: 1.2rem;
+  }
+
+  .end-emoji {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .journey-title {
+    font-size: 2rem;
+  }
+
+  .journey-subtitle {
+    font-size: 1rem;
+  }
+
+  .card-wrapper {
+    max-width: 100%;
+  }
+
+  .marker-dot {
+    width: 60px;
+    height: 60px;
+  }
+
+  .marker-emoji {
+    font-size: 1.8rem;
+  }
+
+  .timeline-item {
+    margin-bottom: 100px;
+  }
+
+  .end-marker {
+    padding: 20px 30px;
+  }
+
+  .end-text {
+    font-size: 1.1rem;
+  }
+}
